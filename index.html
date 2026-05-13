@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - HOP BUSINESS Mérignac</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .gradient-header { background: linear-gradient(135deg, #0079c1 0%, #1b274d 100%); }
+        .input-field {
+            width: 100%; padding: 0.75rem 1rem; border-radius: 0.5rem;
+            border: 1px solid #cbd5e1; background-color: #f8fafc; transition: all 0.2s;
+        }
+        .input-field:focus {
+            outline: none; border-color: #0079c1;
+            box-shadow: 0 0 0 3px rgba(0, 121, 193, 0.1); background-color: #ffffff;
+        }
+        .loader {
+            border: 3px solid rgba(255,255,255,0.3); border-radius: 50%;
+            border-top: 3px solid white; width: 20px; height: 20px;
+            animation: spin 1s linear infinite; display: inline-block;
+            vertical-align: middle; margin-right: 8px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+        
+        <div class="gradient-header p-8 text-white text-center">
+            <h1 class="text-2xl font-black uppercase tracking-tight mb-1">HOP BUSINESS!</h1>
+            <p class="text-blue-100 text-sm font-medium tracking-wide uppercase mb-4">Lancement du Club Mérignac</p>
+            
+            <div class="bg-white/10 rounded-xl p-3 inline-block text-left border border-white/20 backdrop-blur-sm">
+                <div class="flex items-center text-xs text-white mb-2 font-medium">
+                    <svg class="w-4 h-4 mr-2 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Jeudi 28 Mai 2026 à 19h00
+                </div>
+                <div class="flex items-center text-xs text-white font-medium">
+                    <svg class="w-4 h-4 mr-2 text-blue-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span class="leading-tight">Hôtel Ibis Styles<br>95 Av. John Fitzgerald Kennedy, 33700 Mérignac</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8">
+            <div class="mb-6 pb-6 border-b border-slate-100">
+                <h2 class="text-lg font-bold text-slate-800 mb-2">Vos informations</h2>
+                <p class="text-xs text-slate-500">Nécessaires pour l'émargement et le networking.</p>
+            </div>
+
+            <form id="registrationForm" class="space-y-4">
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="prenom" class="block text-xs font-bold text-slate-700 mb-1">Prénom *</label>
+                        <input type="text" id="prenom" required class="input-field" placeholder="Ex: Jean">
+                    </div>
+                    <div>
+                        <label for="nom" class="block text-xs font-bold text-slate-700 mb-1">Nom *</label>
+                        <input type="text" id="nom" required class="input-field" placeholder="Ex: Dupont">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="email" class="block text-xs font-bold text-slate-700 mb-1">Email *</label>
+                    <input type="email" id="email" required class="input-field" placeholder="jean.dupont@email.com">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="entreprise" class="block text-xs font-bold text-slate-700 mb-1">Entreprise *</label>
+                        <input type="text" id="entreprise" required class="input-field" placeholder="Nom de la société">
+                    </div>
+                    <div>
+                        <label for="metier" class="block text-xs font-bold text-slate-700 mb-1">Métier *</label>
+                        <input type="text" id="metier" required class="input-field" placeholder="Votre fonction">
+                    </div>
+                </div>
+
+                <div class="pt-6">
+                    <button type="submit" id="submitBtn" class="w-full bg-[#1b274d] hover:bg-[#0079c1] text-white font-bold py-4 rounded-xl shadow-lg transition-all transform hover:-translate-y-1 flex justify-center items-center">
+                        <span id="btnText">Continuer vers le paiement (22€)</span>
+                    </button>
+                    <p class="text-center text-[10px] text-slate-400 mt-3 font-medium">
+                        Redirection sécurisée vers la plateforme SumUp
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Ce lien reste le même pour centraliser dans ton Google Sheets
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhzrrbQ2TurhIw9on7Et_Xhoqr4cDYdIX9AQ35ZnB1snQLH5QtiXryvkeI7mhpSMCtig/exec";
+        
+        // À REMPLACER : Mets ici le lien SumUp spécifique à l'événement de Mérignac
+        const SUMUP_URL = "https://hop-club-des-entrepreneurs.sumupstore.com/article/lancement-club-business-merignac";
+
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            
+            btn.classList.add('opacity-90', 'cursor-not-allowed');
+            btn.disabled = true;
+            btnText.innerHTML = '<div class="loader"></div> Sécurisation en cours...';
+            
+            const formData = new FormData();
+            
+            // Identification pour ton Google Sheets
+            formData.append('evenement', 'Lancement Mérignac - 28/05/2026');
+            
+            formData.append('prenom', document.getElementById('prenom').value);
+            formData.append('nom', document.getElementById('nom').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('entreprise', document.getElementById('entreprise').value);
+            formData.append('metier', document.getElementById('metier').value);
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                body: formData,
+                mode: 'no-cors'
+            })
+            .then(() => {
+                btnText.innerHTML = '<div class="loader"></div> Redirection vers SumUp...';
+                setTimeout(() => { window.location.href = SUMUP_URL; }, 600);
+            })
+            .catch(error => {
+                console.error("Erreur :", error);
+                btnText.innerHTML = '<div class="loader"></div> Redirection vers SumUp...';
+                setTimeout(() => { window.location.href = SUMUP_URL; }, 600);
+            });
+        });
+    </script>
+</body>
+</html>
